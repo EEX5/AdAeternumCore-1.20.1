@@ -1,1 +1,1 @@
-com.EEX5.adaeternumcore.integration.AAKubeJSPlugin
+com.EEX5.adaeternumcore.integration.AAKubejsPlugin
