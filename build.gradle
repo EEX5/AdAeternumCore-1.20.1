@@ -38,6 +38,11 @@ repositories {
             includeGroup 'dev.latvian.mods'
         }
     }
+    maven { url = 'https://maven.architectury.dev/'
+        content {
+            includeGroup "dev.architectury"
+        }
+    }
     maven {
         name 'FirstDarkDev'
         url "https://maven.firstdark.dev/snapshots/"
@@ -157,6 +162,7 @@ dependencies {
     //Kubejs
     modImplementation("dev.latvian.mods:rhino-forge:${rhino_version}")
     modImplementation("dev.latvian.mods:kubejs-forge:${kubejs_version}")
+    modImplementation("dev.architectury:architectury-forge:${architectury_version}")
 
     // GregTech and dependencies
     modImplementation("com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}:slim") { transitive = false }
