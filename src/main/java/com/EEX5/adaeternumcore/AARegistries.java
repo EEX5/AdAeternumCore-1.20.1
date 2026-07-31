@@ -1,7 +1,5 @@
 package com.EEX5.adaeternumcore;
 
-import com.EEX5.adaeternumcore.api.AAMaterialFlags;
-import com.EEX5.adaeternumcore.api.AATagPrefix;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialRegistryEvent;
@@ -16,10 +14,8 @@ public class AARegistries {
     public static void registerMaterialRegistry(MaterialRegistryEvent event) {
         MaterialRegistry MATERIAL_REGISTRY = GTCEuAPI.materialManager.createRegistry(Adaeternumcore.MODID);
     }
-
     @SubscribeEvent
     public static void registerMaterials(MaterialEvent event){
-        AAMaterialFlags.register();
-        AATagPrefix.register();
+
     }
 }
