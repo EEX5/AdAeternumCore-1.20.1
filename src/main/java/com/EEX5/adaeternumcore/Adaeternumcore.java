@@ -1,6 +1,8 @@
 package com.EEX5.adaeternumcore;
 
 import com.EEX5.adaeternumcore.api.AAMaterialFlags;
+import com.EEX5.adaeternumcore.common.data.materials.AACustomMaterials;
+import com.EEX5.adaeternumcore.datagen.AADatagen;
 import com.EEX5.adaeternumcore.init.ClientProxy;
 import com.EEX5.adaeternumcore.init.CommonProxy;
 import com.EEX5.adaeternumcore.item.AAItems;
@@ -54,11 +56,13 @@ public class Adaeternumcore {
         MinecraftForge.EVENT_BUS.register(this);
         DistExecutor.unsafeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
 
-        REGISTRATE.registerRegistrate();
+
     }
 
     public static void init() {
+        REGISTRATE.registerRegistrate();
         AAMaterialFlags.init();
+        AADatagen.init();
     }
 
 
@@ -77,6 +81,8 @@ public class Adaeternumcore {
     }
 
     private void addMaterials(MaterialEvent event) {
+        AACustomMaterials.register();
+        AAMaterialFlags.init();
     }
 
     private void modifyMaterials(PostMaterialEvent event) {

@@ -1,4 +1,4 @@
-package com.EEX5.adaeternumcore.datagen;
+package com.EEX5.adaeternumcore.datagen.models;
 
 import com.EEX5.adaeternumcore.Adaeternumcore;
 import com.EEX5.adaeternumcore.item.AAItems;

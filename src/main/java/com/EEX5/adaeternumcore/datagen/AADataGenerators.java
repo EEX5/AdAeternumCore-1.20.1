@@ -1,6 +1,7 @@
 package com.EEX5.adaeternumcore.datagen;
 
 import com.EEX5.adaeternumcore.Adaeternumcore;
+import com.EEX5.adaeternumcore.datagen.models.AAItemModelProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -20,7 +21,7 @@ public class AADataGenerators {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-
+        generator.addProvider(event.includeClient(),  new AAItemModelProvider(packOutput, existingFileHelper));
 
     }
 }
