@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Consumer;
 
-import static com.EEX5.adaeternumcore.api.AAMaterialFlags.swordblade;
+import static com.EEX5.adaeternumcore.api.AAMaterialFlags.sword_blade;
 import static com.gregtechceu.gtceu.api.GTValues.L;
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.IS_MAGNETIC;
 import static com.gregtechceu.gtceu.common.data.GTRecipeTypes.FLUID_SOLIDFICATION_RECIPES;
@@ -28,7 +28,8 @@ public final class AARecipes {
 
     }
     private static void castSwordBlade(@NotNull Consumer<FinishedRecipe> provider, @NotNull Material material) {
-        if (!material.shouldGenerateRecipesFor(swordblade) || !material.hasProperty(PropertyKey.INGOT) || !material.hasProperty(PropertyKey.FLUID)) {
+        /*
+        if (!material.shouldGenerateRecipesFor(sword_blade) || !material.hasProperty(PropertyKey.INGOT) || !material.hasProperty(PropertyKey.FLUID)) {
             return;
         }
         var magMaterial = material.hasFlag(IS_MAGNETIC) ?
@@ -39,8 +40,9 @@ public final class AARecipes {
                 .EUt(20).duration((int) material.getMass()*2)
                 .notConsumable(AAItems.STEEL_SWORD_BLADE_MOLD)
                 .inputFluids(fluidStack)
-                .outputItems(swordblade, magMaterial)
+                .outputItems(sword_blade, magMaterial)
                 .save(provider);
+         */
     }
     private static void castPickaxeHead(@NotNull Consumer<FinishedRecipe> provider, @NotNull Material material) {
 

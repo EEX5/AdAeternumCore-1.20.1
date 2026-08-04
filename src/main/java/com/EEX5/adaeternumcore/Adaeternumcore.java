@@ -2,6 +2,7 @@ package com.EEX5.adaeternumcore;
 
 import com.EEX5.adaeternumcore.api.AAMaterialFlags;
 import com.EEX5.adaeternumcore.common.data.materials.AACustomMaterials;
+import com.EEX5.adaeternumcore.common.data.materials.AAMaterialEdits;
 import com.EEX5.adaeternumcore.datagen.AADatagen;
 import com.EEX5.adaeternumcore.init.ClientProxy;
 import com.EEX5.adaeternumcore.init.CommonProxy;
@@ -38,6 +39,7 @@ public class Adaeternumcore {
     public static GTRegistrate AAREGISTRATE = GTRegistrate.create(Adaeternumcore.MODID);
 
     public Adaeternumcore() {
+        init();
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         AAItems.register(modEventBus);
@@ -81,11 +83,12 @@ public class Adaeternumcore {
     }
 
     private void addMaterials(MaterialEvent event) {
+        AAMaterialEdits.register();
         AACustomMaterials.register();
-        AAMaterialFlags.init();
     }
 
     private void modifyMaterials(PostMaterialEvent event) {
+        AAMaterialEdits.modifyMaterials();
     }
 
     private void registerRecipeTypes(GTCEuAPI.RegisterEvent<ResourceLocation, GTRecipeType> event) {

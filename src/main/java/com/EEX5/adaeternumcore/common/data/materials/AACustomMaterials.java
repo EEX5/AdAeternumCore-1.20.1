@@ -15,7 +15,7 @@ public class AACustomMaterials {
                 .ingot()
                 .color(0x1C1C1C)
                 .iconSet(MaterialIconSet.METALLIC)
-                .flags(GENERATE_PLATE, GENERATE_BOLT_SCREW, GENERATE_ROD, GENERATE_GEAR)
+                .flags(GENERATE_PLATE)
                 .buildAndRegister();
     }
 }
