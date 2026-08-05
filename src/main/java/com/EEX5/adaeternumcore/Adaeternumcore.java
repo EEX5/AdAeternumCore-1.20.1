@@ -3,6 +3,7 @@ package com.EEX5.adaeternumcore;
 import com.EEX5.adaeternumcore.api.AAMaterialFlags;
 import com.EEX5.adaeternumcore.common.data.materials.AACustomMaterials;
 import com.EEX5.adaeternumcore.common.data.materials.AAMaterialEdits;
+import com.EEX5.adaeternumcore.common.data.materials.AAMaterialSets;
 import com.EEX5.adaeternumcore.datagen.AADatagen;
 import com.EEX5.adaeternumcore.init.ClientProxy;
 import com.EEX5.adaeternumcore.init.CommonProxy;
@@ -11,6 +12,7 @@ import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialRegistryEvent;
 import com.gregtechceu.gtceu.api.data.chemical.material.event.PostMaterialEvent;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
@@ -47,6 +49,8 @@ public class Adaeternumcore {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::clientSetup);
 
+        modEventBus.addGenericListener(MaterialIconSet.class, this::registerMaterialIconSets);
+
         modEventBus.addListener(this::addMaterialRegistries);
         modEventBus.addListener(this::addMaterials);
         modEventBus.addListener(this::modifyMaterials);
@@ -76,6 +80,10 @@ public class Adaeternumcore {
 
     public static ResourceLocation id(String path) {
         return new ResourceLocation(MODID, path);
+    }
+
+    public void registerMaterialIconSets(GTCEuAPI.RegisterEvent<String, MaterialIconSet> event) {
+        AAMaterialSets.init();
     }
 
     private void addMaterialRegistries(MaterialRegistryEvent event) {
